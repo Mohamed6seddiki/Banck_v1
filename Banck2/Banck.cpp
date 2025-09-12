@@ -45,6 +45,7 @@ enum enPermission
     PTransactions = 32,
     PManageUsers = 64
 };
+
 void ShowMainMenue();
 void ShowTransactionsMenue();
 void ShowManageUsersScreen();
