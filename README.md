@@ -155,8 +155,9 @@ Username#//#Password#//#PermissionFlags
 ---
 
 **Version History:**
-- v1.0: Basic client management system
-- v2.0: Added user management, permissions, and banking transactions
+- v1.0: Basic client management system and banking transactions
+
+- v2.0: Added user management, permissions. 
 
 ## License 📄
 
