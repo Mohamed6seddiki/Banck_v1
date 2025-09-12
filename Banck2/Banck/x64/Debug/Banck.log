@@ -1,0 +1,6 @@
+﻿  Banck.cpp
+C:\Users\MASSIVE\Desktop\project\banck\project\Banck2\Banck.cpp(80,26): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+C:\Users\MASSIVE\Desktop\project\banck\project\Banck2\Banck.cpp(633,1): warning C4715: 'DeleteClientByAccountNumber': not all control paths return a value
+C:\Users\MASSIVE\Desktop\project\banck\project\Banck2\Banck.cpp(696,1): warning C4715: 'DepositBalanceToClientByAccountNumber': not all control paths return a value
+C:\Users\MASSIVE\Desktop\project\banck\project\Banck2\Banck.cpp(670,1): warning C4715: 'UpdateClientByAccountNumber': not all control paths return a value
+  Banck.vcxproj -> C:\Users\MASSIVE\Desktop\project\banck\project\Banck2\x64\Debug\Banck.exe
