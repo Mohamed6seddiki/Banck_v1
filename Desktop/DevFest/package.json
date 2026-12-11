@@ -1,0 +1,18 @@
+{
+  "name": "resilient-hospital-node",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-hospital resilient node, architected as a network-ready peer (DevFest Algiers 2026).",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

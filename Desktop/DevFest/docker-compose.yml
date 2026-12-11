@@ -1,0 +1,43 @@
+services:
+  hospital-node:
+    build:
+      context: .
+      target: runtime
+    image: hospital-node:latest
+    container_name: hospital-node
+    ports:
+      - "8090:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - DB_PATH=/var/lib/hospital-node/hospital.db
+      - KEYS_DIR=/etc/hospital-node/keys
+      - ENTRY=apps/node/src/index.ts
+    volumes:
+      - hospital-data:/var/lib/hospital-node
+      - hospital-keys:/etc/hospital-node/keys
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/v1/system/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  mock-lab-gateway:
+    build:
+      context: .
+      target: runtime
+    image: mock-lab-gateway:latest
+    container_name: mock-lab-gateway
+    ports:
+      - "8081:8081"
+    environment:
+      - NODE_ENV=production
+      - PORT=8081
+      - ENTRY=apps/mock-lab-gateway/src/index.ts
+    restart: unless-stopped
+
+volumes:
+  hospital-data:
+  hospital-keys:

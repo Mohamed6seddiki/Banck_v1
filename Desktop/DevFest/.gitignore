@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.dev-keys/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+backups/
+coverage/
+.DS_Store
+*.log
