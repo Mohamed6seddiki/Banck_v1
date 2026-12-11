@@ -12,7 +12,7 @@
 > **Agent Instruction:** At the end of every session or completed milestone, mark completed items as `[x]` below and inside the corresponding phase checklist. Before starting work in a new session, read this tracker and resume from the first unchecked `[ ]` item.
 
 - [x] **Phase 0:** Workspace Scaffold & Docker Verification (T-24 to T-22)
-- [ ] **Phase 1:** Cryptographic Log, Event Bus, Auth & RBAC Core (T-22 to T-18)
+- [x] **Phase 1:** Cryptographic Log, Event Bus, Auth & RBAC Core (T-22 to T-18)
 - [ ] **Phase 2:** Core Clinical Journey — Admission, Lab & Referral (**Checkpoint 1**, T-18 to T-14)
 - [ ] **Phase 3:** Remaining Departments, Emergency Intake & Encrypted Backup (**Go/No-Go**, T-14 to T-9)
 - [ ] **Phase 4:** Frontend Web Application (`apps/web`) (T-16 to T-7)
@@ -120,14 +120,14 @@ Agents must scaffold and maintain this exact folder layout:
 
 **Goal:** Build the tamper-evident dual-chain ledger, durable queues, and centralized `authorize()` engine before any clinical UI or department logic.
 
-- [ ] **1.1 SQLite Client & Schema (`apps/node/src/db/client.ts`, `schema.sql`):** Implement all tables from `ARCHITECTURE.md` Section 5.2 (`log_entries`, `entry_status`, `entry_payloads`, `replica_store`, `peer_registry`, `access_grants`, `event_queue`, `sync_outbox`, `patients`, `identity_links`, `encounters`, `beds`, `orders`, `results`, `stock`, `schedules`, `users`, `care_relationships`) with `PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;`.
-- [ ] **1.2 Key Custody (`apps/node/src/core/keys.ts`):** Generate or load `node_signing_key` (Ed25519), `node_encryption_key` (X25519), and `patient_local_salt` (32 bytes) in `KEYS_DIR` (`/etc/hospital-node/keys` or `./.dev-keys` locally) with `0600` file permissions.
-- [ ] **1.3 Dual-Chain Append-Only Log (`apps/node/src/core/log-store.ts`):** Implement `appendEntry()` (salted `payload_hash`, atomic `IMMEDIATE` transaction for `seq`, `prev_hash`, `hash`, Ed25519 `signature`, `entry_payloads`, `entry_status = LOCAL`) and `verifyChains()` walking `LOCAL` and `SHARE` from `seq = 1` to `MAX(seq)`.
-- [ ] **1.4 Durable Event Bus & Outbox (`apps/node/src/core/event-bus.ts`, `outbox.ts`):** Implement `event_queue` with `idempotency_key`, per-module health flags (`enabled: boolean`), error boundaries (`try/catch` per handler), exponential backoff retries, crash recovery (`PROCESSING` $\rightarrow$ `PENDING` on boot), `ConsensusPort` (`LocalConsensus`), `PeerTransportPort` (`NoopPeerTransport`), and `sync_outbox`.
-- [ ] **1.5 Auth, `authorize()` & Audit (`apps/node/src/core/auth.ts`, `authorize.ts`):** Implement `POST /api/v1/auth/login` (`argon2` + `jose` JWT), centralized `authorize(actor, action, resource, context)` logging every `ALLOW` and `DENY` to `LOCAL` (`FR-92`, `FR-94`), and `POST /api/v1/break-glass` (`FR-93`).
-- [ ] **Gate 1.A (Tamper Detection):** Vitest confirms modifying 1 byte of `payload_json` or `author_id` in SQLite is caught by `verifyChains()` with the exact broken `seq` (update `docs/SECURITY_AUDIT.md`).
-- [ ] **Gate 1.B (RBAC & Audit):** Vitest confirms unauthorized role access returns `403 Forbidden` and appends a `DENY` entry to the `LOCAL` chain (update `docs/SECURITY_AUDIT.md`).
-- [ ] **Gate 1.C (Idempotency):** Vitest confirms duplicate event delivery with the same `idempotency_key` executes the handler once.
+- [x] **1.1 SQLite Client & Schema (`apps/node/src/db/client.ts`, `schema.sql`):** Implement all tables from `ARCHITECTURE.md` Section 5.2 (`log_entries`, `entry_status`, `entry_payloads`, `replica_store`, `peer_registry`, `access_grants`, `event_queue`, `sync_outbox`, `patients`, `identity_links`, `encounters`, `beds`, `orders`, `results`, `stock`, `schedules`, `users`, `care_relationships`) with `PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;`.
+- [x] **1.2 Key Custody (`apps/node/src/core/keys.ts`):** Generate or load `node_signing_key` (Ed25519), `node_encryption_key` (X25519), and `patient_local_salt` (32 bytes) in `KEYS_DIR` (`/etc/hospital-node/keys` or `./.dev-keys` locally) with `0600` file permissions.
+- [x] **1.3 Dual-Chain Append-Only Log (`apps/node/src/core/log-store.ts`):** Implement `appendEntry()` (salted `payload_hash`, atomic `IMMEDIATE` transaction for `seq`, `prev_hash`, `hash`, Ed25519 `signature`, `entry_payloads`, `entry_status = LOCAL`) and `verifyChains()` walking `LOCAL` and `SHARE` from `seq = 1` to `MAX(seq)`.
+- [x] **1.4 Durable Event Bus & Outbox (`apps/node/src/core/event-bus.ts`, `outbox.ts`):** Implement `event_queue` with `idempotency_key`, per-module health flags (`enabled: boolean`), error boundaries (`try/catch` per handler), exponential backoff retries, crash recovery (`PROCESSING` $\rightarrow$ `PENDING` on boot), `ConsensusPort` (`LocalConsensus`), `PeerTransportPort` (`NoopPeerTransport`), and `sync_outbox`.
+- [x] **1.5 Auth, `authorize()` & Audit (`apps/node/src/core/auth.ts`, `authorize.ts`):** Implement `POST /api/v1/auth/login` (`argon2` + `jose` JWT), centralized `authorize(actor, action, resource, context)` logging every `ALLOW` and `DENY` to `LOCAL` (`FR-92`, `FR-94`), and `POST /api/v1/break-glass` (`FR-93`).
+- [x] **Gate 1.A (Tamper Detection):** Vitest confirms modifying 1 byte of `payload_json` or `author_id` in SQLite is caught by `verifyChains()` with the exact broken `seq` (update `docs/SECURITY_AUDIT.md`).
+- [x] **Gate 1.B (RBAC & Audit):** Vitest confirms unauthorized role access returns `403 Forbidden` and appends a `DENY` entry to the `LOCAL` chain (update `docs/SECURITY_AUDIT.md`).
+- [x] **Gate 1.C (Idempotency):** Vitest confirms duplicate event delivery with the same `idempotency_key` executes the handler once.
 
 ### Phase 2: Core Clinical Journey — Admission, Lab & Referral (T-18 to T-14)
 
