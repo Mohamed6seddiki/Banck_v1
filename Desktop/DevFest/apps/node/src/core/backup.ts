@@ -13,10 +13,11 @@
  *   [16 bytes GCM auth tag]
  */
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type Database from 'better-sqlite3';
+import Database from 'better-sqlite3';
 import { verifyChains } from './log-store.js';
+import { loadOrGenerateKeys } from './keys.js';
 
 const MAGIC = Buffer.from('HBKP', 'utf8');
 const SALT_LEN = 16;
@@ -61,6 +62,9 @@ export function createEncryptedBackup(
   const snapshotPath = join(outputDir, `snapshot-${timestamp}.db`);
   const backupPath = join(outputDir, `backup-${timestamp}.hbkp`);
 
+  // Ensure the output directory exists.
+  mkdirSync(outputDir, { recursive: true });
+
   // 1. Atomic snapshot via VACUUM INTO.
   db.exec(`VACUUM INTO '${snapshotPath.replace(/'/g, "''")}'`);
 
@@ -99,6 +103,7 @@ export function restoreEncryptedBackup(
   backupPath: string,
   passphrase: string,
   targetDbPath: string,
+  keysDir?: string,
 ): RestoreResult {
   if (!existsSync(backupPath)) throw new Error(`BACKUP_NOT_FOUND: ${backupPath}`);
 
@@ -139,10 +144,7 @@ export function restoreEncryptedBackup(
   restoredDb.pragma('synchronous = FULL');
   restoredDb.pragma('foreign_keys = ON');
 
-  // Load the signing public key from the keys directory (caller must ensure it exists).
-  // For the restore CLI, we read the key from the standard location.
-  const { loadOrGenerateKeys } = require('./keys.js') as typeof import('./keys.js');
-  const keys = loadOrGenerateKeys();
+  const keys = loadOrGenerateKeys(keysDir);
   const { local, share } = verifyChains(restoredDb, keys.signingPubPem);
 
   restoredDb.close();

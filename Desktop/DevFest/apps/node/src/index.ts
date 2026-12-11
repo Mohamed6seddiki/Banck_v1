@@ -13,6 +13,11 @@ import { authMiddleware, buildAuthRouter } from './http/auth.js';
 import { buildSystemRouter } from './http/system-routes.js';
 import { buildAdmissionRouter } from './http/admission-routes.js';
 import { buildLabRouter } from './http/lab-routes.js';
+import { buildPharmacyRouter } from './http/pharmacy-routes.js';
+import { buildRadiologyRouter } from './http/radiology-routes.js';
+import { buildSurgeryRouter } from './http/surgery-routes.js';
+import { buildEmergencyRouter } from './http/emergency-routes.js';
+import { buildAdminRouter } from './http/admin-routes.js';
 
 export { boot, type NodeContext } from './context.js';
 
@@ -31,6 +36,11 @@ export function buildApp(ctx: NodeContext): Express {
   app.use('/api/v1', buildSystemRouter(ctx));
   app.use('/api/v1', buildAdmissionRouter(ctx));
   app.use('/api/v1', buildLabRouter(ctx));
+  app.use('/api/v1', buildPharmacyRouter(ctx));
+  app.use('/api/v1', buildRadiologyRouter(ctx));
+  app.use('/api/v1', buildSurgeryRouter(ctx));
+  app.use('/api/v1', buildEmergencyRouter(ctx));
+  app.use('/api/v1', buildAdminRouter(ctx));
 
   return app;
 }
